@@ -325,13 +325,16 @@ footer {
   margin-top: auto;
   text-align: center;
   padding: 0 1.25rem max(2rem, env(safe-area-inset-bottom));
-  background: none;
+  background: transparent;
 }
+
 footer .forest {
   position: relative;
   height: 180px;
   margin: 0 -1.25rem;
   background: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
 }
 .footer-logo { height: 70px; width: auto; margin: 0 auto .8rem; opacity: .8; }
 .footer-copy { color: #7f958c; font-size: .95rem; }
