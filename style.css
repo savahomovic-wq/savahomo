@@ -137,10 +137,10 @@ body::before {
 .forest { pointer-events: none; }
 .forest::before, .forest::after {
   content: ''; position: absolute; left: 0; right: 0; bottom: 0;
-  background: url(forest-far.svg) center bottom / auto 100% repeat-x;
+  background: url(decor/forest-far.svg) center bottom / auto 100% repeat-x;
 }
 .forest::before { height: 100%; opacity: .92; }
-.forest::after { height: 82%; background-image: url(forest-near.svg); }
+.forest::after { height: 82%; background-image: url(decor/forest-near.svg); }
 .forest--hero { position: absolute; z-index: -2; left: 0; right: 0; bottom: 0; height: min(42vh, 380px); }
 #hero::after {
   content: ''; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 110px;
@@ -151,8 +151,8 @@ body::before {
   background: center bottom / contain no-repeat; pointer-events: none;
   transform-origin: 50% 100%; animation: sway 11s ease-in-out infinite alternate;
 }
-.meadow--left  { left: -2vw;  background-image: url(tavolga-left.svg); }
-.meadow--right { right: -2vw; background-image: url(tavolga-right.svg); animation-delay: -6s; }
+.meadow--left  { left: -2vw;  background-image: url(decor/tavolga-left.svg); }
+.meadow--right { right: -2vw; background-image: url(decor/tavolga-right.svg); animation-delay: -6s; }
 @keyframes sway { from { rotate: -1.2deg; } to { rotate: 1.2deg; } }
 
 /* ─── 5. ОБЩЕЕ ─── */
@@ -171,10 +171,12 @@ body::before {
 .reveal-delay-1 { transition-delay: .08s; }
 .reveal-delay-2 { transition-delay: .16s; }
 .reveal-delay-3 { transition-delay: .24s; }
+.reveal-delay-4 { transition-delay: .32s; }
+.reveal-delay-5 { transition-delay: .40s; }
 
 .stitch {
   height: 36px; width: min(392px, 80%); margin: 2.5rem auto;
-  background: url(stitch.svg) center / 56px 36px repeat-x;
+  background: url(decor/stitch.svg) center / 56px 36px repeat-x;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 35% 65%, transparent);
           mask-image: linear-gradient(90deg, transparent, #000 35% 65%, transparent);
 }
@@ -298,7 +300,7 @@ body::before {
 .sigil {
   width: 150px; aspect-ratio: 1; margin-bottom: 2rem; border-radius: 50%;
   border: 1px solid rgba(236, 230, 211, .35);
-  background: url(star.svg) center / 62% no-repeat;
+  background: url(decor/star.svg) center / 62% no-repeat;
   animation: breathe 6s ease-in-out infinite;
 }
 @keyframes breathe {
@@ -319,31 +321,10 @@ body::before {
 .page-links a:hover { color: var(--linen); border-color: var(--line); }
 .page-links a.active { color: var(--linen); border-color: var(--thread); }
 
-footer {
-  position: relative; margin-top: auto; text-align: center;
-  padding: 0 1.25rem max(2.5rem, env(safe-area-inset-bottom));
-}
-/* ельник растворяется книзу, чтобы подвал не отличался от фона */
-footer .forest {
-  position: relative; height: 180px; margin: 0 -1.25rem .5rem;
-  -webkit-mask-image: linear-gradient(#000 40%, transparent 96%);
-          mask-image: linear-gradient(#000 40%, transparent 96%);
-}
-/* размытый прямоугольник без видимых граней под логотипом и подписью */
-footer::after {
-  content: ''; position: absolute; left: 50%; bottom: 0; translate: -50%;
-  width: min(34rem, 100%); height: calc(150px + max(2.5rem, env(safe-area-inset-bottom)));
-  background: rgba(3, 9, 8, .55);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 28% 72%, transparent), linear-gradient(transparent, #000 30% 70%, transparent);
-          mask-image: linear-gradient(90deg, transparent, #000 28% 72%, transparent), linear-gradient(transparent, #000 30% 70%, transparent);
-  -webkit-mask-composite: source-in;
-          mask-composite: intersect;
-  pointer-events: none;
-}
-.footer-logo, .footer-copy { position: relative; z-index: 1; }
-.footer-logo { height: 70px; width: auto; margin: 0 auto .8rem; opacity: .85; }
-.footer-copy { color: var(--mist); font-size: .95rem; }
+footer { margin-top: auto; text-align: center; padding: 0 1.25rem max(2rem, env(safe-area-inset-bottom)); background: linear-gradient(transparent 180px, #030807 180px); }
+footer .forest { position: relative; height: 180px; margin: 0 -1.25rem; background: linear-gradient(transparent 75%, #030807 75%); }
+.footer-logo { height: 70px; width: auto; margin: 0 auto .8rem; opacity: .8; }
+.footer-copy { color: #7f958c; font-size: .95rem; }
 
 /* ─── 8. АДАПТИВНОСТЬ ─── */
 @media (max-width: 900px) {
