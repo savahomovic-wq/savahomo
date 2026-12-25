@@ -321,8 +321,18 @@ body::before {
 .page-links a:hover { color: var(--linen); border-color: var(--line); }
 .page-links a.active { color: var(--linen); border-color: var(--thread); }
 
-footer { margin-top: auto; text-align: center; padding: 0 1.25rem max(2rem, env(safe-area-inset-bottom)); background: linear-gradient(transparent 180px, #030807 180px); }
-footer .forest { position: relative; height: 180px; margin: 0 -1.25rem; background: linear-gradient(transparent 75%, #030807 75%); }
+footer {
+  margin-top: auto;
+  text-align: center;
+  padding: 0 1.25rem max(2rem, env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, #030807 180px);
+}
+footer .forest {
+  position: relative;
+  height: 180px;
+  margin: 0 -1.25rem;
+  background: none;
+}
 .footer-logo { height: 70px; width: auto; margin: 0 auto .8rem; opacity: .8; }
 .footer-copy { color: #7f958c; font-size: .95rem; }
 
